@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 🥺</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:linear-gradient(135deg,#ffd6e7,#ffeef5);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+text-align:center;
+color:#444;
+}
+
+.page{
+display:none;
+max-width:520px;
+padding:40px;
+border-radius:20px;
+background:rgba(255,255,255,0.75);
+backdrop-filter:blur(10px);
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+animation:fadeIn 1s ease;
+}
+
+.active{
+display:block;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+color:#ff4d88;
+font-size:38px;
+text-shadow:0 0 10px rgba(255,77,136,0.4);
+}
+
+p{
+font-size:18px;
+line-height:1.6;
+}
+
+button{
+padding:12px 25px;
+margin:10px;
+border:none;
+border-radius:25px;
+font-size:16px;
+cursor:pointer;
+background:#ff4d88;
+color:white;
+transition:0.3s;
+}
+
+button:hover{
+background:#ff1f6b;
+transform:scale(1.05);
+}
+
+#noBtn{
+position:relative;
+}
+
+.falling{
+position:absolute;
+top:-50px;
+font-size:24px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-50px);}
+100%{transform:translateY(110vh);}
+}
+
+.glowName{
+font-size:28px;
+color:#ff4d88;
+margin-top:15px;
+text-shadow:0 0 15px rgba(255,77,136,0.7);
+animation:fadeIn 3s ease;
+}
+
+.time{
+font-size:13px;
+opacity:0.6;
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+
+<div id="page1" class="page active">
+
+<h1>Forgive Me 🥺</h1>
+
+<p id="typeText"></p>
+
+<button onclick="yes()">Tap if you forgive me 💗</button>
+<button id="noBtn" onclick="nextPage()">Nooooo</button>
+
+<div class="time">
+written today • just for you
+</div>
+
+</div>
+
+
+<!-- PAGE 2 -->
+
+<div id="page2" class="page">
+
+<h1>Are you sure? 🥺</h1>
+
+<p>I even made a whole page just to say sorry...</p>
+
+<button onclick="yes()">Okay maybe I forgive you 💖</button>
+<button onclick="nextPage()">Still No</button>
+
+</div>
+
+
+<!-- PAGE 3 -->
+
+<div id="page3" class="page">
+
+<h1>Really sure? 😭</h1>
+
+<p>My heart is getting nervous now.</p>
+
+<button onclick="yes()">Fine... I forgive you</button>
+<button onclick="nextPage()">No</button>
+
+</div>
+
+
+<!-- FINAL PAGE -->
+
+<div id="page4" class="page">
+
+<h1>One honest thing 💗</h1>
+
+<p>
+I didn't reply late because I wanted to ignore you.
+</p>
+
+<p>
+My friend called me…  
+he recently went through a breakup  
+and really needed someone to talk to.
+</p>
+
+<p>
+But that doesn't change one thing —
+</p>
+
+<p>
+<strong>You matter to me.</strong>
+</p>
+
+<p>
+I would never intentionally ignore you.
+</p>
+
+<p>
+Thank you for reading this  
+and giving me the chance to explain.
+</p>
+
+<div class="glowName">
+Khushi… thank you for staying 💖
+</div>
+
+</div>
+
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b2d69.mp3?filename=romantic-background-112191.mp3">
+</audio>
+
+
+<script>
+
+let page=1;
+
+function show(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+function nextPage(){
+page++;
+
+if(page==2) show("page2");
+else if(page==3) show("page3");
+else show("page4");
+}
+
+function yes(){
+show("page4");
+}
+
+
+const noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover",()=>{
+noBtn.style.left=Math.random()*200-100+"px";
+noBtn.style.top=Math.random()*200-100+"px";
+});
+
+
+function createEmoji(){
+
+const emoji=document.createElement("div");
+emoji.classList.add("falling");
+
+const emojis=["💖","💗","💞","💅"];
+emoji.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+emoji.style.left=Math.random()*100+"vw";
+emoji.style.animationDuration=(Math.random()*4+3)+"s";
+
+document.body.appendChild(emoji);
+
+setTimeout(()=>{emoji.remove()},7000);
+
+}
+
+setInterval(createEmoji,400);
+
+
+const text="I know I replied late today… and maybe it felt like I ignored you. But I promise, you matter to me.";
+
+let i=0;
+
+function typing(){
+
+if(i<text.length){
+document.getElementById("typeText").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,35);
+}
+
+}
+
+typing();
+
+</script>
+
+</body>
+</html>
